@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAuth code</title>
+<style>body{background:#08080b;color:#ececf2;font-family:system-ui,Tahoma,sans-serif;padding:24px;line-height:1.7}
+code{display:block;word-break:break-all;background:#12121a;border:1px solid #242433;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}</style>
+</head><body>
+<h3>authorization code</h3>
+<p id="s">…</p>
+<code id="c"></code>
+<script>
+var p = new URLSearchParams(location.search + location.hash.replace('#','&'));
+var code = p.get('code') || '';
+document.getElementById('c').textContent = code || '(no code in URL)';
+document.getElementById('s').textContent = code ? 'copy the code below' : location.href;
+</script>
+</body></html>
